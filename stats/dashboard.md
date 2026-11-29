@@ -41,7 +41,7 @@ Charts are generated on the first run. Customize them freely; only the data tabl
 | Metric | Value |
 |---|---|
 | Total | 233 |
-| Day | 1 |
+| Day | 0 |
 | Week | 7 |
 | Month | 228 (partial) |
 | Year | 228 (partial) |
@@ -53,9 +53,9 @@ Charts are generated on the first run. Customize them freely; only the data tabl
 | Update mode | daily |
 | Period | week `2026-W48`, month `Nov 2026`, year `2026` |
 | Window | 365 days |
-| Snapshots | 24 |
+| Snapshots | 25 |
 | Partial | month, year |
-| Generated at | `2026-11-28T06:29:33.035Z` |
+| Generated at | `2026-11-29T05:48:40.031Z` |
 
 Source data: [`stats/downloads.json`](https://raw.githubusercontent.com/N6REJ/Bears-Greeter/main/stats/downloads.json)
 
