@@ -42,7 +42,7 @@ Charts are generated on the first run. Customize them freely; only the data tabl
 |---|---|
 | Total | 233 |
 | Day | 0 |
-| Week | 7 |
+| Week | 0 |
 | Month | 228 (partial) |
 | Year | 228 (partial) |
 
@@ -51,11 +51,11 @@ Charts are generated on the first run. Customize them freely; only the data tabl
 | Repository | `N6REJ/Bears-Greeter` |
 | CurseForge mod id | `1783140` |
 | Update mode | daily |
-| Period | week `2026-W48`, month `Nov 2026`, year `2026` |
+| Period | week `2026-W49`, month `Nov 2026`, year `2026` |
 | Window | 365 days |
-| Snapshots | 25 |
+| Snapshots | 26 |
 | Partial | month, year |
-| Generated at | `2026-11-29T05:48:40.031Z` |
+| Generated at | `2026-11-30T06:26:21.504Z` |
 
 Source data: [`stats/downloads.json`](https://raw.githubusercontent.com/N6REJ/Bears-Greeter/main/stats/downloads.json)
 
