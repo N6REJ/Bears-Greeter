@@ -266,13 +266,23 @@ end
 local function timeOfDayGreeting()
     local now = (GetServerTime and GetServerTime()) or time()
     local hour = tonumber(date("%H", now)) or 0
+    local greeting
     if hour < 12 then
-        return L["Good Morning"]
+        greeting = L["Good Morning"]
     elseif hour < 18 then
-        return L["Good Afternoon"]
+        greeting = L["Good Afternoon"]
     else
-        return L["Good Evening"]
+        greeting = L["Good Evening"]
     end
+    debugPrint("time of day: hour=%d (server %s, local %s) -> %s", hour, tostring(now), date("%H:%M"), greeting)
+    return greeting
+end
+
+local function isTimeSpecific(tmpl)
+    local lower = tmpl:lower()
+    return lower:find("good morning", 1, true) ~= nil
+        or lower:find("good afternoon", 1, true) ~= nil
+        or lower:find("good evening", 1, true) ~= nil
 end
 
 local function formatMessage(name)
@@ -286,7 +296,11 @@ local function formatMessage(name)
         end
         local pool = {}
         for _, tmpl in ipairs(list) do
-            pool[#pool + 1] = tmpl
+            -- With time of day on, time-specific lines would show at the wrong hour,
+            -- so only the current time-of-day greeting is used for those.
+            if not (db.profile.timeOfDay and isTimeSpecific(tmpl)) then
+                pool[#pool + 1] = tmpl
+            end
         end
         if db.profile.timeOfDay then
             pool[#pool + 1] = timeOfDayGreeting() .. ", <name>!"

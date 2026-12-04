@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: with Random greetings and Time of day greeting both on, random greetings that say Good morning, Good afternoon or Good evening are skipped, so only the greeting matching the current time is used
 - fix: ADDON_ACTION_BLOCKED now sets a flag that prevents the greeting from being logged as sent. Blocked sends are no longer retried, since the client blocks them repeatedly.
 - feat: debug log now records client version, build, TOC, CVar, guild/trigger/delay settings, each send attempt with chatType, target and message, send success or failure with the error text, and ADDON_ACTION_BLOCKED/FORBIDDEN events for this addon
 - feat: debug log window (`/greeter debug`) with a copyable text box and movable frame; `/greeter debug clear` empties it. Debug messages no longer print to chat.
