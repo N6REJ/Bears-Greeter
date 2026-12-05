@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- feat: Welcome new members option (off by default) with a customizable welcome message, default "Welcome to the guild <name>!". New members are detected from the guild roster and are not sent the normal greeting.
 - fix: with Random greetings and Time of day greeting both on, random greetings that say Good morning, Good afternoon or Good evening are skipped, so only the greeting matching the current time is used
 - fix: ADDON_ACTION_BLOCKED now sets a flag that prevents the greeting from being logged as sent. Blocked sends are no longer retried, since the client blocks them repeatedly.
 - feat: debug log now records client version, build, TOC, CVar, guild/trigger/delay settings, each send attempt with chatType, target and message, send success or failure with the error text, and ADDON_ACTION_BLOCKED/FORBIDDEN events for this addon

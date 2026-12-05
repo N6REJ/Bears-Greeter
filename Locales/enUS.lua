@@ -12,7 +12,11 @@ L["Greet with only the first name, for example Newmo instead of Newmo Odell."] =
 L["Random greetings"] = true
 L["Pick a random greeting from a built-in list instead of the fixed message."] = true
 L["Random greeting list"] = true
-L["Timing"] = true
+L["Timing"] = true
+L["Welcome new members"] = true
+L["Greet new guild members with a welcome message. They are not sent the normal greeting."] = true
+L["Welcome message"] = true
+L["Use <name> where the new member's name should appear."] = true
 L["Show or hide the debug log window."] = true
 L["Clear the debug log."] = true
 L["Clear debug log"] = true

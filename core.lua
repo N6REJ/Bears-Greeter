@@ -21,6 +21,8 @@ local defaults = {
         firstNameOnly = false,
         randomGreetings = false,
         randomGreetingList = nil,
+        welcomeEnabled = false,
+        welcomeMessage = "Welcome to the guild <name>!",
         debugLog = {},
         minimap = { hide = false, minimapButtonAngle = 225 },
     },
@@ -28,6 +30,7 @@ local defaults = {
 
 -- Per-session state.
 local knownOnline = {}
+local knownMembers = {}
 local initialRosterLoaded = false
 local rosterSettleUntil = 0
 local pending = {}
@@ -539,52 +542,103 @@ function addon:PLAYER_ENTERING_WORLD()
     if IsInGuild() then
         RequestGuildRoster()
     end
-    -- Reset per-session online tracking so a reload does not re-greet everyone.
+    -- Reset online tracking so a zone change does not re-greet everyone. The
+    -- member list is kept so joins are still detected across zone changes.
     wipe(knownOnline)
-    initialRosterLoaded = false
     rosterSettleUntil = GetTime() + ROSTER_SETTLE_SECONDS
     clearExpired()
 end
 
-local function getOnlineGuildMembers()
-    local result = {}
+local function getGuildMembers()
+    local all, online = {}, {}
     local num = GetNumGuildMembers() or 0
     for i = 1, num do
-        local name, _, _, _, _, _, _, _, online = GetGuildRosterInfo(i)
-        if name and online then
+        local name, _, _, _, _, _, _, _, isOnline = GetGuildRosterInfo(i)
+        if name then
             local short = Ambiguate(name, "short")
             if not short or short == "" then
                 short = name:match("^[^%-]+") or name
             end
-            result[short] = true
+            all[short] = true
+            if isOnline then
+                online[short] = true
+            end
         end
     end
-    return result
+    return all, online
+end
+
+local function scheduleWelcome(name)
+    local template = db.profile.welcomeMessage
+    if not template or template == "" then
+        template = "Welcome to the guild <name>!"
+    end
+    local shown = db.profile.firstNameOnly and (name:match("^%S+") or name) or name
+    local msg = template:gsub("<[Nn]ame>", shown)
+    msg = msg:gsub("%%s", shown)
+    sendQueue[#sendQueue + 1] = {
+        msg = msg,
+        chatType = "GUILD",
+        target = nil,
+        onSuccess = function()
+            debugPrint("welcomed %s", name)
+        end,
+    }
+    scheduleSendQueue(0)
 end
 
 function addon:GUILD_ROSTER_UPDATE()
-    debugPrint("roster update: trigger=%s enabled=%s inGuild=%s numMembers=%s",
-        tostring(db.profile.trigger), tostring(db.profile.enabled), tostring(IsInGuild()), tostring(GetNumGuildMembers()))
-    if db.profile.trigger ~= "login" or not db.profile.enabled then
+    if not db.profile.enabled then
         return
     end
     if not IsInGuild() or (GetNumGuildMembers() or 0) == 0 then
         return
     end
-    local current = getOnlineGuildMembers()
+    local all, current = getGuildMembers()
     if not initialRosterLoaded then
+        for name in pairs(all) do
+            knownMembers[name] = true
+        end
         for name in pairs(current) do
             knownOnline[name] = true
         end
         initialRosterLoaded = true
-        local count = 0
-        for _ in pairs(current) do
-            count = count + 1
-        end
-        debugPrint("roster baseline loaded: %d online", count)
+        local total, online = 0, 0
+        for _ in pairs(all) do total = total + 1 end
+        for _ in pairs(current) do online = online + 1 end
+        debugPrint("roster baseline loaded: %d members, %d online", total, online)
         return
     end
     local settling = GetTime() < rosterSettleUntil
+    -- A name that wasn't in the roster before is a new member. Mark them as
+    -- greeted so the normal greeting is skipped, then welcome them if enabled.
+    for name in pairs(all) do
+        if not knownMembers[name] then
+            knownMembers[name] = true
+            markCached(name)
+            if settling then
+                debugPrint("%s joined during login settle, not welcomed", name)
+            elseif db.profile.welcomeEnabled then
+                debugPrint("%s joined the guild, sending welcome", name)
+                scheduleWelcome(name)
+            else
+                debugPrint("%s joined the guild (welcome is off)", name)
+            end
+            if current[name] then
+                knownOnline[name] = true
+            end
+        end
+    end
+    for name in pairs(knownMembers) do
+        if not all[name] then
+            knownMembers[name] = nil
+            knownOnline[name] = nil
+            debugPrint("%s left the guild", name)
+        end
+    end
+    if db.profile.trigger ~= "login" then
+        return
+    end
     for name in pairs(current) do
         if not knownOnline[name] then
             knownOnline[name] = true

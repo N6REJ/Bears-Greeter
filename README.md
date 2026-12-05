@@ -99,6 +99,8 @@ character on the same realm is only greeted once per cache window.
 | Cache time (hours) | How long a member is remembered. Default 24 (until the calendar day changes). |
 | Time of day greeting | Use a Good Morning/Afternoon/Evening greeting based on server time (Morning 00:00-12:00, Afternoon 12:00-18:00, Evening 18:00-24:00). |
 | Greeting message | Template sent to chat. `<name>` is replaced with the member's name. |
+| Welcome new members | When someone joins the guild, send the welcome message instead of the normal greeting. Default off. |
+| Welcome message | Template for new members, `Welcome to the guild <name>!` by default. `<name>` is replaced with the new member's name. |
 | Delivery | Send to guild chat or whisper the member. |
 | Debug messages | Log greeting activity (presence events, sends, send errors) to the debug window. Nothing is printed to chat. Open it with `/greeter debug`. |
 | Test | Send a test greeting using the current settings. |
@@ -107,6 +109,13 @@ character on the same realm is only greeted once per cache window.
 Defaults are saved per Blizzard account in `BearsGreeterDB`.
 
 ## How it works
+
+The addon keeps a list of guild members from each roster update. A name that
+was not in the list before is a new member. When Welcome new members is on, that
+member gets the welcome message, and they are marked as greeted so the normal
+greeting is skipped. Joins that happen within 30 seconds of login or a zone change
+are recorded but not welcomed, and a member who joins while you are logged out is
+only detected if you are logged in when the roster updates.
 
 In login trigger mode the addon watches `GUILD_ROSTER_UPDATE` for guild members
 coming online. The first roster loaded after login is only a baseline.

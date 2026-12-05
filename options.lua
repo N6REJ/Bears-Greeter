@@ -80,6 +80,16 @@ function addonTable.RegisterOptions(addon)
                 get = function() return db().debug end,
                 set = function(_, value) db().debug = value end,
             },
+            welcomeEnabled = {
+                type = "toggle",
+                order = 7,
+                width = "relative",
+                relWidth = 0.33,
+                name = L["Welcome new members"],
+                desc = L["Greet new guild members with a welcome message. They are not sent the normal greeting."],
+                get = function() return db().welcomeEnabled end,
+                set = function(_, value) db().welcomeEnabled = value end,
+            },
             minimap = {
                 type = "toggle",
                 order = 6,
@@ -161,6 +171,25 @@ function addonTable.RegisterOptions(addon)
                 values = deliveryValues,
                 get = function() return db().delivery end,
                 set = function(_, value) db().delivery = value end,
+            },
+
+            welcomeHeader = {
+                type = "header",
+                order = 23,
+                name = L["Welcome new members"],
+            },
+            welcomeMessage = {
+                type = "input",
+                order = 24,
+                width = "full",
+                name = L["Welcome message"],
+                desc = L["Use <name> where the new member's name should appear."],
+                get = function() return db().welcomeMessage end,
+                set = function(_, value)
+                    if value and value ~= "" then
+                        db().welcomeMessage = value
+                    end
+                end,
             },
 
             randomListHeader = {
