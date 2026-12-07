@@ -21,6 +21,10 @@ The default behavior is:
   calendar day changes).
 - Ignore the player themselves.
 
+With **Welcome new members** turned on, a player who joins the guild gets a
+welcome message (`Welcome to the guild <name>!` by default) instead of the normal
+greeting, and is not greeted again for that cache window.
+
 ## Requirements
 
 - Retail World of Warcraft: Midnight, patch **12.1.5** or newer (primary target).
@@ -66,6 +70,12 @@ The first time a guild member is seen in the cache window:
 
 ```text
 [Guild] Bearesquishy: Welcome back Thrall!
+```
+
+When someone joins the guild and **Welcome new members** is on:
+
+```text
+[Guild] Welcome to the guild Thrall!
 ```
 
 The player is never greeted. Members are tracked by short name, so the same
@@ -172,6 +182,9 @@ updates. `.github/workflows/curseforge-stats.yml` refreshes download stats in
 ## Limitations
 
 - The addon cannot know whether another addon already greeted someone.
+- Guild members who join while you are logged out are only detected once you
+  log in and the roster updates. Joins within 30 seconds of login or a zone
+  change are recorded but not welcomed.
 - Changing the system clock can reset the daily list early or late.
 - `CHAT_MSG_GUILD` only fires for messages the client can see.
 - Not affiliated with Blizzard Entertainment.
