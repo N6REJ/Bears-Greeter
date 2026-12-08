@@ -19,31 +19,31 @@
   </defs>
   <rect class="bg" x="0" y="0" width="1000" height="360" rx="16" />
   <text class="title" x="64" y="34">N6REJ/Bears-Greeter downloads</text>
-  <text class="sub" x="64" y="352">Generated 2026-12-07</text>
+  <text class="sub" x="64" y="352">Generated 2026-12-08</text>
   <line x1="64" y1="52.00" x2="976" y2="52.00" class="grid"/>
-  <text x="56" y="56.00" text-anchor="end" class="axis">271</text>
+  <text x="56" y="56.00" text-anchor="end" class="axis">273</text>
   <line x1="64" y1="94.00" x2="976" y2="94.00" class="grid"/>
-  <text x="56" y="98.00" text-anchor="end" class="axis">226</text>
+  <text x="56" y="98.00" text-anchor="end" class="axis">228</text>
   <line x1="64" y1="136.00" x2="976" y2="136.00" class="grid"/>
-  <text x="56" y="140.00" text-anchor="end" class="axis">181</text>
+  <text x="56" y="140.00" text-anchor="end" class="axis">182</text>
   <line x1="64" y1="178.00" x2="976" y2="178.00" class="grid"/>
-  <text x="56" y="182.00" text-anchor="end" class="axis">136</text>
+  <text x="56" y="182.00" text-anchor="end" class="axis">137</text>
   <line x1="64" y1="220.00" x2="976" y2="220.00" class="grid"/>
-  <text x="56" y="224.00" text-anchor="end" class="axis">90</text>
+  <text x="56" y="224.00" text-anchor="end" class="axis">91</text>
   <line x1="64" y1="262.00" x2="976" y2="262.00" class="grid"/>
-  <text x="56" y="266.00" text-anchor="end" class="axis">45</text>
+  <text x="56" y="266.00" text-anchor="end" class="axis">46</text>
   <line x1="64" y1="304.00" x2="976" y2="304.00" class="grid"/>
   <text x="56" y="308.00" text-anchor="end" class="axis">0</text>
-  <path d="M 64.00 304 L 64.00 299.35 L 92.50 288.19 L 121.00 274.24 L 149.50 253.79 L 178.00 251.93 L 206.50 243.56 L 235.00 231.47 L 263.50 208.22 L 292.00 193.34 L 320.50 192.41 L 349.00 192.41 L 377.50 184.04 L 406.00 158.94 L 434.50 142.20 L 463.00 129.18 L 491.50 126.39 L 520.00 125.46 L 548.50 109.65 L 577.00 93.85 L 605.50 90.13 L 634.00 89.20 L 662.50 89.20 L 691.00 88.27 L 719.50 87.34 L 748.00 87.34 L 776.50 87.34 L 805.00 85.48 L 833.50 84.55 L 862.00 84.55 L 890.50 82.69 L 919.00 70.60 L 947.50 56.65 L 976.00 52.00 L 976.00 304 Z" fill="url(#fill-total-trend-black)"/>
-  <polyline class="line" points="64.00,299.35 92.50,288.19 121.00,274.24 149.50,253.79 178.00,251.93 206.50,243.56 235.00,231.47 263.50,208.22 292.00,193.34 320.50,192.41 349.00,192.41 377.50,184.04 406.00,158.94 434.50,142.20 463.00,129.18 491.50,126.39 520.00,125.46 548.50,109.65 577.00,93.85 605.50,90.13 634.00,89.20 662.50,89.20 691.00,88.27 719.50,87.34 748.00,87.34 776.50,87.34 805.00,85.48 833.50,84.55 862.00,84.55 890.50,82.69 919.00,70.60 947.50,56.65 976.00,52.00"/>
+  <path d="M 64.00 304 L 64.00 299.38 L 91.64 288.31 L 119.27 274.46 L 146.91 254.15 L 174.55 252.31 L 202.18 244.00 L 229.82 232.00 L 257.45 208.92 L 285.09 194.15 L 312.73 193.23 L 340.36 193.23 L 368.00 184.92 L 395.64 160.00 L 423.27 143.38 L 450.91 130.46 L 478.55 127.69 L 506.18 126.77 L 533.82 111.08 L 561.45 95.38 L 589.09 91.69 L 616.73 90.77 L 644.36 90.77 L 672.00 89.85 L 699.64 88.92 L 727.27 88.92 L 754.91 88.92 L 782.55 87.08 L 810.18 86.15 L 837.82 86.15 L 865.45 84.31 L 893.09 72.31 L 920.73 58.46 L 948.36 53.85 L 976.00 52.00 L 976.00 304 Z" fill="url(#fill-total-trend-black)"/>
+  <polyline class="line" points="64.00,299.38 91.64,288.31 119.27,274.46 146.91,254.15 174.55,252.31 202.18,244.00 229.82,232.00 257.45,208.92 285.09,194.15 312.73,193.23 340.36,193.23 368.00,184.92 395.64,160.00 423.27,143.38 450.91,130.46 478.55,127.69 506.18,126.77 533.82,111.08 561.45,95.38 589.09,91.69 616.73,90.77 644.36,90.77 672.00,89.85 699.64,88.92 727.27,88.92 754.91,88.92 782.55,87.08 810.18,86.15 837.82,86.15 865.45,84.31 893.09,72.31 920.73,58.46 948.36,53.85 976.00,52.00"/>
   <circle class="dot" cx="976.00" cy="52.00" r="4.5"/>
   
   <text class="axis" x="64.00" y="336" text-anchor="start">2026-11-05</text>
-  <text class="axis" x="235.00" y="336" text-anchor="middle">2026-11-11</text>
-  <text class="axis" x="406.00" y="336" text-anchor="middle">2026-11-17</text>
-  <text class="axis" x="577.00" y="336" text-anchor="middle">2026-11-23</text>
-  <text class="axis" x="748.00" y="336" text-anchor="middle">2026-11-29</text>
-  <text class="axis" x="919.00" y="336" text-anchor="middle">2026-12-05</text>
-  <text class="axis" x="976.00" y="336" text-anchor="end">2026-12-07</text>
-  <text class="latest" x="976" y="34" text-anchor="end">Latest total: 271</text>
+  <text class="axis" x="229.82" y="336" text-anchor="middle">2026-11-11</text>
+  <text class="axis" x="395.64" y="336" text-anchor="middle">2026-11-17</text>
+  <text class="axis" x="561.45" y="336" text-anchor="middle">2026-11-23</text>
+  <text class="axis" x="727.27" y="336" text-anchor="middle">2026-11-29</text>
+  <text class="axis" x="893.09" y="336" text-anchor="middle">2026-12-05</text>
+  <text class="axis" x="976.00" y="336" text-anchor="end">2026-12-08</text>
+  <text class="latest" x="976" y="34" text-anchor="end">Latest total: 273</text>
 </svg>
