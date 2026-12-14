@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: the Clear debug log button in options no longer errors with "attempt to call a nil value"; the clear helper was local to core.lua and is now exposed to options.lua
+- feat: when the client blocks a send, the addon says so in chat. A test always reports it; automatic greetings report it once per session.
 - feat: Welcome new members option (off by default) with a customizable welcome message, default "Welcome to the guild <name>!". New members are detected from the guild roster and are not sent the normal greeting.
 - fix: with Random greetings and Time of day greeting both on, random greetings that say Good morning, Good afternoon or Good evening are skipped, so only the greeting matching the current time is used
 - fix: ADDON_ACTION_BLOCKED now sets a flag that prevents the greeting from being logged as sent. Blocked sends are no longer retried, since the client blocks them repeatedly.

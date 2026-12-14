@@ -319,7 +319,7 @@ function addonTable.RegisterOptions(addon)
                 name = L["Clear debug log"],
                 desc = L["Clear the debug log."],
                 func = function()
-                    clearDebugLog()
+                    addon:ClearDebugLog()
                 end,
             },
         },

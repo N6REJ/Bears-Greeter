@@ -18,7 +18,8 @@ L["Greet new guild members with a welcome message. They are not sent the normal 
 L["Welcome message"] = true
 L["Use <name> where the new member's name should appear."] = true
 L["Show or hide the debug log window."] = true
-L["Clear the debug log."] = true
+L["Clear the debug log."] = true
+L["Your game client blocked the message, so it was not sent to chat. This is a client bug in some versions of WoW Forever."] = true
 L["Clear debug log"] = true
 L["Log greeting activity to the debug window (/greeter debug)."] = true
 L["Reset greetings to default"] = true

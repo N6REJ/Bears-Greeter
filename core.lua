@@ -43,6 +43,7 @@ local sendTimerActive = false
 local scheduleSendQueue
 local sendBlocked = false
 local probeBlocked = false
+local blockedNoticeShown = false
 
 local DEBUG_MAX_LINES = 500
 local debugLines = {}
@@ -161,6 +162,12 @@ local function clearDebugLog()
     refreshDebugWindow()
 end
 
+-- options.lua is a separate file, so it needs a public entry point; the local
+-- function above is not visible there.
+function addon:ClearDebugLog()
+    clearDebugLog()
+end
+
 local function logClientInfo()
     local version, build, buildDate, tocVersion = GetBuildInfo()
     debugPrint("client: version=%s build=%s date=%s toc=%s", tostring(version), tostring(build), tostring(buildDate), tostring(tocVersion))
@@ -189,6 +196,13 @@ local function processSendQueue()
     end
     if sendBlocked or not ok then
         debugPrint("send BLOCKED (%s): pcall=%s err=%s", item.chatType, tostring(ok), tostring(err))
+        -- The client refused the send. A test always reports this, so the Test
+        -- button gives visible feedback instead of doing nothing. Automatic
+        -- greetings report it once per session to avoid spamming.
+        if item.isTest or not blockedNoticeShown then
+            blockedNoticeShown = true
+            addon:Print(L["Your game client blocked the message, so it was not sent to chat. This is a client bug in some versions of WoW Forever."])
+        end
         -- Don't retry: the client blocks this send. Re-queuing would just
         -- produce the same error every SEND_INTERVAL seconds.
         return
@@ -727,6 +741,7 @@ function addon:SendTestGreeting()
         msg = msg,
         chatType = chatType,
         target = target,
+        isTest = true,
         onSuccess = function()
             addon:Print(string.format(L["Test greeting sent to %s."], db.profile.delivery == "WHISPER" and name or L["guild chat"]))
             if db.profile.debug then

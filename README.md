@@ -113,8 +113,9 @@ character on the same realm is only greeted once per cache window.
 | Welcome message | Template for new members, `Welcome to the guild <name>!` by default. `<name>` is replaced with the new member's name. |
 | Delivery | Send to guild chat or whisper the member. |
 | Debug messages | Log greeting activity (presence events, sends, send errors) to the debug window. Nothing is printed to chat. Open it with `/greeter debug`. |
-| Test | Send a test greeting using the current settings. |
+| Test | Send a test greeting using the current settings. If the client blocks the message, the addon says so in chat instead of failing silently. |
 | Reset today | Clear the greeted list so members can be greeted again. |
+| Clear debug log | Empty the saved debug log. |
 
 Defaults are saved per Blizzard account in `BearsGreeterDB`.
 
@@ -187,4 +188,8 @@ updates. `.github/workflows/curseforge-stats.yml` refreshes download stats in
   change are recorded but not welcomed.
 - Changing the system clock can reset the daily list early or late.
 - `CHAT_MSG_GUILD` only fires for messages the client can see.
+- Some WoW Forever 1.60.1 clients block guild chat messages that addons send
+  from a timer, with `ADDON_ACTION_BLOCKED` in the error log. The message never
+  reaches guild chat, and the addon cannot work around it, because the block
+  happens inside the client. The addon tells you in chat when this happens.
 - Not affiliated with Blizzard Entertainment.
