@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: duplicate greetings when the player left combat while a member was still waiting on the greeting delay. Combat end now only sends greetings that were actually deferred by combat, and a cleared pending slot is never sent twice.
 - fix: the Clear debug log button in options no longer errors with "attempt to call a nil value"; the clear helper was local to core.lua and is now exposed to options.lua
 - feat: when the client blocks a send, the addon says so in chat. A test always reports it; automatic greetings report it once per session.
 - feat: Welcome new members option (off by default) with a customizable welcome message, default "Welcome to the guild <name>!". New members are detected from the guild roster and are not sent the normal greeting.

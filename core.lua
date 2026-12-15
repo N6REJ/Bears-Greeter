@@ -340,6 +340,15 @@ local function formatMessage(name)
 end
 
 local function doSend(name)
+    -- The slot is claimed by scheduleGreeting ("delay") or by an earlier call
+    -- that found the player in combat ("combat"). If it is gone, this greeting
+    -- was already queued, so a duplicate trigger (such as the delay timer
+    -- firing after PLAYER_REGEN_ENABLED already flushed it) must not send again.
+    local state = pending[name]
+    if not state then
+        debugPrint("skip duplicate greeting for %s", name)
+        return
+    end
     if not db.profile.enabled then
         pending[name] = nil
         return
@@ -350,9 +359,10 @@ local function doSend(name)
     end
     -- SendChatMessage is protected while in combat; defer until combat ends.
     if InCombatLockdown() or UnitAffectingCombat("player") then
-        pending[name] = true
+        pending[name] = "combat"
         return
     end
+    pending[name] = nil
     local msg = formatMessage(name)
     local target = (db.profile.delivery == "WHISPER") and name or nil
     local chatType = db.profile.delivery == "WHISPER" and "WHISPER" or "GUILD"
@@ -367,7 +377,6 @@ local function doSend(name)
         end,
     }
     scheduleSendQueue(0)
-    pending[name] = nil
 end
 
 local function scheduleGreeting(name)
@@ -385,7 +394,7 @@ local function scheduleGreeting(name)
     end
     -- Mark as greeted before sending so repeated triggers cannot duplicate.
     markCached(name)
-    pending[name] = true
+    pending[name] = "delay"
 
     local delay = tonumber(db.profile.delay) or 0
     if delay < 0 then
@@ -673,10 +682,10 @@ function addon:GUILD_ROSTER_UPDATE()
 end
 
 function addon:PLAYER_REGEN_ENABLED()
-    -- Combat ended; send any greetings that were deferred.
-    for name in pairs(pending) do
-        if pending[name] == true then
-            pending[name] = nil
+    -- Combat ended; send any greetings that were deferred. Members still
+    -- waiting on their greeting delay are left alone so their timer sends once.
+    for name, state in pairs(pending) do
+        if state == "combat" then
             doSend(name)
         end
     end
@@ -755,7 +764,8 @@ end
 
 function addon:ResetToday()
     wipe(db.profile.greeted)
-    wipe(pending)
+    -- Leave pending alone: greetings already scheduled are still on their
+    -- timers, and wiping the entries would make those timers skip the send.
     addon:Print(L["Today's greeted list cleared."])
 end
 
