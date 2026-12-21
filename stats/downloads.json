@@ -3,30 +3,30 @@
   "owner": "N6REJ",
   "repo": "Bears-Greeter",
   "visibility": "public",
-  "generatedAt": "2026-12-19T03:59:24.031Z",
+  "generatedAt": "2026-12-21T04:09:19.429Z",
   "stats": {
     "total": 312,
     "day": 0,
-    "week": 27,
+    "week": 0,
     "month": 77,
     "year": 307
   },
   "partial": {
-    "day": false,
+    "day": true,
     "week": false,
     "month": false,
     "year": true
   },
   "periods": {
     "day": {
-      "start": "2026-12-19",
-      "end": "2026-12-19",
-      "label": "2026-12-19"
+      "start": "2026-12-21",
+      "end": "2026-12-21",
+      "label": "2026-12-21"
     },
     "week": {
-      "start": "2026-12-14",
-      "end": "2026-12-20",
-      "label": "2026-W51"
+      "start": "2026-12-21",
+      "end": "2026-12-27",
+      "label": "2026-W52"
     },
     "month": {
       "start": "2026-12-01",
@@ -41,9 +41,9 @@
   },
   "snapshots": {
     "windowDays": 365,
-    "count": 45,
+    "count": 46,
     "firstDate": "2026-11-05",
-    "lastDate": "2026-12-19",
+    "lastDate": "2026-12-21",
     "series": {
       "2026-11-05": 5,
       "2026-11-06": 17,
@@ -89,7 +89,8 @@
       "2026-12-16": 309,
       "2026-12-17": 312,
       "2026-12-18": 312,
-      "2026-12-19": 312
+      "2026-12-19": 312,
+      "2026-12-21": 312
     }
   },
   "profile": {
