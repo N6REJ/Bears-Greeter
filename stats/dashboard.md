@@ -53,9 +53,9 @@ Charts are generated on the first run. Customize them freely; only the data tabl
 | Update mode | daily |
 | Period | week `2026-W52`, month `Dec 2026`, year `2026` |
 | Window | 365 days |
-| Snapshots | 50 |
+| Snapshots | 51 |
 | Partial | year |
-| Generated at | `2026-12-25T04:47:56.517Z` |
+| Generated at | `2026-12-26T04:44:55.385Z` |
 
 Source data: [`stats/downloads.json`](https://raw.githubusercontent.com/N6REJ/Bears-Greeter/main/stats/downloads.json)
 
