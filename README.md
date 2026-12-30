@@ -1,6 +1,13 @@
 # Bears Greeter
 
-[![WoW Version](https://img.shields.io/badge/WoW-Retail%20%26%20Forever-darkgreen)](https://worldofwarcraft.blizzard.com/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![GitHub](https://img.shields.io/badge/GitHub-Source-blue?logo=github)](https://github.com/N6REJ/Bears-Greeter)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+![Size](https://img.shields.io/github/repo-size/N6REJ/Bears-Greeter)
+[![Build Curse Release](https://github.com/N6REJ/Bears-Greeter/actions/workflows/release.yml/badge.svg)](https://github.com/N6REJ/Bears-Greeter/actions/workflows/release.yml)
+[![GitHub release](https://img.shields.io/github/release/N6REJ/Bears-Greeter.svg)](https://GitHub.com/N6REJ/Bears-Greeter/releases/)
+
+![Supports](https://img.shields.io/badge/Supports-Retail%20%26%20Forever-0B68D7)
+![12.1.5](https://img.shields.io/badge/Ready_for-12.1.5-darkgreen)
+[![curse](https://img.shields.io/badge/Curseforge_Project_ID:-1783140-purple)](https://www.curseforge.com/wow/addons/bears-greeter)
 
 Greets each guild member the first time they are seen in the cache window.
 
