@@ -6,7 +6,7 @@
 [![GitHub release](https://img.shields.io/github/release/N6REJ/Bears-Greeter.svg)](https://GitHub.com/N6REJ/Bears-Greeter/releases/)
 
 ![Supports](https://img.shields.io/badge/Supports-Retail%20%26%20Forever-0B68D7)
-![12.1.5](https://img.shields.io/badge/Ready_for-12.1.5-darkgreen)
+![Ready for](https://img.shields.io/badge/Ready_for-Retail%20%26%20Forever-darkgreen)
 [![curse](https://img.shields.io/badge/Curseforge_Project_ID:-1783140-purple)](https://www.curseforge.com/wow/addons/bears-greeter)
 
 Greets each guild member the first time they are seen in the cache window.
