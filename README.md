@@ -193,3 +193,9 @@ updates. `.github/workflows/curseforge-stats.yml` refreshes download stats in
   reaches guild chat, and the addon cannot work around it, because the block
   happens inside the client. The addon tells you in chat when this happens.
 - Not affiliated with Blizzard Entertainment.
+
+## Support
+
+If you enjoy this addon, you can support development with a donation:
+
+[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-blue?logo=paypal)](https://www.paypal.me/BearLeeAble)
