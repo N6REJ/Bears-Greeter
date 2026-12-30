@@ -1,6 +1,6 @@
 # Bears Greeter
 
-## Unreleased
+## 2026.12.30
 
 - fix: duplicate greetings when the player left combat while a member was still waiting on the greeting delay. Combat end now only sends greetings that were actually deferred by combat, and a cleared pending slot is never sent twice.
 - fix: the Clear debug log button in options no longer errors with "attempt to call a nil value"; the clear helper was local to core.lua and is now exposed to options.lua
